@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    padding: 50px 20px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #171329, #0c0d19, #21143d);
+}
+
+/* Main Dashboard */
+
+.container {
+    max-width: 1050px;
+    min-height: 550px;
+    margin: auto;
+    padding: 40px;
+    background: #171725;
+    border: 1px solid #39334f;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(90deg, #7845e8, #c08aff);
+}
+
+/* Heading */
+
+h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.container > p:first-of-type {
+    color: #9995b1;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+/* Input Area */
+
+.input-box {
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    background: #222234;
+    border: 1px solid #39334f;
+    border-radius: 15px;
+    margin-bottom: 35px;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #141421;
+    color: white;
+    border: 1px solid #46405f;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+#taskInput::placeholder {
+    color: #858098;
+}
+
+#taskInput:focus {
+    border-color: #a77aff;
+    box-shadow: 0 0 10px rgba(167, 122, 255, 0.2);
+}
+
+/* Add Task Button */
+
+.input-box button {
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #7948e8, #a16af5);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.input-box button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(140, 90, 240, 0.4);
+}
+
+/* My Tasks Heading */
+
+h2 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+/* Task List */
+
+#taskList {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    background: #242438;
+    border: 1px solid #403957;
+    border-radius: 13px;
+    color: #eeeaff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+#taskList li:hover {
+    background: #302747;
+    border-color: #9364ee;
+    transform: translateY(-3px);
+}
+
+/* Completed Task */
+
+.completed {
+    text-decoration: line-through;
+    color: #89839e;
+    opacity: 0.6;
+}
+
+/* Delete Button */
+
+.delete-btn {
+    padding: 8px 12px;
+    background: #482439;
+    color: #ff9ab8;
+    border: 1px solid #71334e;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background: #a83258;
+    color: white;
+}
+
+/* Task Counter */
+
+#taskCount {
+    display: inline-block;
+    padding: 14px 18px;
+    background: #29213f;
+    border: 1px solid #514070;
+    border-radius: 10px;
+    color: #c5aaff;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0 25px;
+}
+
+/* Clear All Button */
+
+.clear-btn {
+    display: block;
+    padding: 13px 22px;
+    background: #39213e;
+    color: #ff9db8;
+    border: 1px solid #71334e;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.clear-btn:hover {
+    background: #a83258;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 650px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .input-box {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .input-box button {
+        width: 100%;
+    }
+
+    #taskList {
+        grid-template-columns: 1fr;
+    }
+}
